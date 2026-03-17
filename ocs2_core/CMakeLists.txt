@@ -126,6 +126,7 @@ target_link_libraries(${PROJECT_NAME}
     Boost::log
     OpenMP::OpenMP_CXX
     Threads::Threads
+    dl
 )
 target_compile_options(${PROJECT_NAME} PUBLIC ${OCS2_CXX_FLAGS})
 
