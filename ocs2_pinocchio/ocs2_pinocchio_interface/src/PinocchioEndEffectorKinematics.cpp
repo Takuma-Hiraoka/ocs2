@@ -49,7 +49,7 @@ PinocchioEndEffectorKinematics::PinocchioEndEffectorKinematics(const PinocchioIn
                                                                std::vector<std::string> endEffectorIds)
     : pinocchioInterfacePtr_(nullptr), mappingPtr_(mapping.clone()), endEffectorIds_(std::move(endEffectorIds)) {
   for (const auto& bodyName : endEffectorIds_) {
-    endEffectorFrameIds_.push_back(pinocchioInterface.getModel().getBodyId(bodyName));
+    endEffectorFrameIds_.push_back(pinocchioInterface.getModel().getFrameId(bodyName));
   }
 }
 
