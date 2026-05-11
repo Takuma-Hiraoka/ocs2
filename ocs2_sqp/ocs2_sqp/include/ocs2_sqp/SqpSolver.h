@@ -112,6 +112,7 @@ class SqpSolver : public SolverBase {
     runImpl(initTime, initState, finalTime);
   }
 
+protected:
   /** Run a task in parallel with settings.nThreads */
   void runParallel(std::function<void(int)> taskFunction);
 

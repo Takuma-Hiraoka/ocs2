@@ -63,27 +63,27 @@ class SystemDynamicsBaseAD : public SystemDynamicsBase {
   void initialize(size_t stateDim, size_t inputDim, const std::string& modelName, const std::string& modelFolder = "/tmp/ocs2",
                   bool recompileLibraries = true, bool verbose = true);
 
-  vector_t computeFlowMap(scalar_t t, const vector_t& x, const vector_t& u, const PreComputation& preComputation) final;
+  vector_t computeFlowMap(scalar_t t, const vector_t& x, const vector_t& u, const PreComputation& preComputation);
 
-  vector_t computeJumpMap(scalar_t t, const vector_t& x, const PreComputation& preComputation) final;
+  vector_t computeJumpMap(scalar_t t, const vector_t& x, const PreComputation& preComputation);
 
-  vector_t computeGuardSurfaces(scalar_t t, const vector_t& x) final;
+  vector_t computeGuardSurfaces(scalar_t t, const vector_t& x);
 
   VectorFunctionLinearApproximation linearApproximation(scalar_t t, const vector_t& x, const vector_t& u,
-                                                        const PreComputation& preComputation) final;
+                                                        const PreComputation& preComputation);
 
-  VectorFunctionLinearApproximation jumpMapLinearApproximation(scalar_t t, const vector_t& x, const PreComputation& preComputation) final;
+  VectorFunctionLinearApproximation jumpMapLinearApproximation(scalar_t t, const vector_t& x, const PreComputation& preComputation);
 
-  VectorFunctionLinearApproximation guardSurfacesLinearApproximation(scalar_t t, const vector_t& x, const vector_t& u) final;
+  VectorFunctionLinearApproximation guardSurfacesLinearApproximation(scalar_t t, const vector_t& x, const vector_t& u);
 
   /** @note: Requires linear approximation to be called before */
-  vector_t flowMapDerivativeTime(scalar_t t, const vector_t& x, const vector_t& u) final;
+  vector_t flowMapDerivativeTime(scalar_t t, const vector_t& x, const vector_t& u);
 
   /** @note: Requires jump map linear approximation to be called before */
-  vector_t jumpMapDerivativeTime(scalar_t t, const vector_t& x, const vector_t& u) final;
+  vector_t jumpMapDerivativeTime(scalar_t t, const vector_t& x, const vector_t& u);
 
   /** @note: Requires guard surfaces linear approximation to be called before */
-  vector_t guardSurfacesDerivativeTime(scalar_t t, const vector_t& x, const vector_t& u) final;
+  vector_t guardSurfacesDerivativeTime(scalar_t t, const vector_t& x, const vector_t& u);
 
  protected:
   /** Copy constructor */
@@ -167,7 +167,7 @@ class SystemDynamicsBaseAD : public SystemDynamicsBase {
    */
   virtual size_t getNumGuardSurfacesParameters() const { return 0; }
 
- private:
+ protected:
   std::unique_ptr<CppAdInterface> flowMapADInterfacePtr_;
   std::unique_ptr<CppAdInterface> jumpMapADInterfacePtr_;
   std::unique_ptr<CppAdInterface> guardSurfacesADInterfacePtr_;
