@@ -116,6 +116,9 @@ void ThreadPool::runParallel(std::function<void(int)> taskFunction, int N) {
   const auto workerId = static_cast<int>(numThreads());  // threadpool workers use ID 0 -> nThreads - 1
   taskFunction(workerId);
 
+  for (auto&& fut : futures) {
+    fut.wait();
+  }
   // Wait for helpers to finish.
   for (auto&& fut : futures) {
     fut.get();
